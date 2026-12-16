@@ -1,0 +1,9 @@
+node_modules/
+.env
+.unison-address
+.unison-secrets.json
+__pycache__/
+.pytest_cache/
+artifacts/
+reports/*.json
+reports/mutation-state.json

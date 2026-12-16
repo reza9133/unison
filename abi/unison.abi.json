@@ -1,0 +1,269 @@
+{
+  "ctor": {
+    "kwparams": {},
+    "params": []
+  },
+  "methods": {
+    "abandon": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "cancel": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "null"
+    },
+    "check_answer": {
+      "kwparams": {},
+      "params": [
+        [
+          "text",
+          "string"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "collect": {
+      "kwparams": {},
+      "params": [],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "commit": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ],
+        [
+          "commitment",
+          "string"
+        ]
+      ],
+      "payable": true,
+      "readonly": false,
+      "ret": "int"
+    },
+    "commitment_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ],
+        [
+          "player",
+          "string"
+        ],
+        [
+          "answer",
+          "string"
+        ],
+        [
+          "salt",
+          "string"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "credit_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "who",
+          "string"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "entries_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "focal_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "get_round": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "list_rounds": {
+      "kwparams": {},
+      "params": [
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "open_round": {
+      "kwparams": {},
+      "params": [
+        [
+          "question",
+          "string"
+        ],
+        [
+          "rule",
+          "string"
+        ],
+        [
+          "stake",
+          "int"
+        ],
+        [
+          "max_players",
+          "int"
+        ],
+        [
+          "commit_secs",
+          "int"
+        ],
+        [
+          "reveal_secs",
+          "int"
+        ],
+        [
+          "quorum_bps",
+          "int"
+        ]
+      ],
+      "payable": true,
+      "readonly": false,
+      "ret": "int"
+    },
+    "record_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "who",
+          "string"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "resolve": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "reveal": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ],
+        [
+          "answer",
+          "string"
+        ],
+        [
+          "salt",
+          "string"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "null"
+    },
+    "rounds_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "host",
+          "string"
+        ],
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "solvency": {
+      "kwparams": {},
+      "params": [],
+      "readonly": true,
+      "ret": "string"
+    },
+    "stats": {
+      "kwparams": {},
+      "params": [],
+      "readonly": true,
+      "ret": "string"
+    },
+    "verdict_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "round_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    }
+  }
+}
