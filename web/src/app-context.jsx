@@ -1,0 +1,15 @@
+import {createContext,useContext,useEffect,useRef,useState} from "react";
+import {chain,EXP,write} from "./lib.jsx";
+const Ctx=createContext();export const useApp=()=>useContext(Ctx);
+const KEY="wallet",saved=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
+export function AppProvider({children}){
+ const[wallets,setWallets]=useState({}),[conn,setConn]=useState(null),[toast,setToast]=useState(null),[version,setVersion]=useState(0),[busy,setBusy]=useState(false);
+ const tried=useRef(false),timer=useRef();
+ const notify=(msg,spin)=>{clearTimeout(timer.current);setToast({msg,spin});if(!spin)timer.current=setTimeout(()=>setToast(null),9000)};
+ async function connect(w,silent){try{const p=w.provider,a=await p.request({method:silent?"eth_accounts":"eth_requestAccounts"});if(!a.length)return;const id=Number(await p.request({method:"eth_chainId"}));localStorage.setItem(KEY,w.info.rdns);setConn({provider:p,info:w.info,account:a[0],chainId:id});if(!silent&&id!==chain.id)await switchNet(p)}catch(e){notify(e.message)}}
+ async function switchNet(p=conn.provider){const chainId="0x"+chain.id.toString(16);try{await p.request({method:"wallet_switchEthereumChain",params:[{chainId}]})}catch(e){if(e.code===4001)throw e;await p.request({method:"wallet_addEthereumChain",params:[{chainId,chainName:chain.name,rpcUrls:chain.rpcUrls.default.http,nativeCurrency:chain.nativeCurrency,blockExplorerUrls:[EXP]}]})}const id=Number(await p.request({method:"eth_chainId"}));setConn(c=>c&&{...c,chainId:id});if(id!==chain.id)throw Error("Switch to Studionet first.")}
+ async function disconnect(){const p=conn?.provider;try{localStorage.removeItem(KEY)}catch{}setConn(null);notify("Wallet disconnected.");try{await p.request({method:"wallet_revokePermissions",params:[{eth_accounts:{}}]})}catch{}}
+ useEffect(()=>{const on=e=>{const w=e.detail;setWallets(m=>({...m,[w.info.rdns]:w}));if(!tried.current&&saved()===w.info.rdns){tried.current=true;connect(w,true)}};addEventListener("eip6963:announceProvider",on);dispatchEvent(new Event("eip6963:requestProvider"));return()=>removeEventListener("eip6963:announceProvider",on)},[]);
+ useEffect(()=>{const p=conn?.provider;if(!p?.on)return;const acc=a=>setConn(c=>a.length?c&&{...c,account:a[0]}:null),ch=id=>setConn(c=>c&&{...c,chainId:Number(id)});p.on("accountsChanged",acc);p.on("chainChanged",ch);return()=>{p.removeListener("accountsChanged",acc);p.removeListener("chainChanged",ch)}},[conn?.provider]);
+ async function run(fn,...args){setBusy(true);try{await write({...conn,ensureChain:async()=>{if(conn.chainId!==chain.id)await switchNet()}},notify,fn,...args);setVersion(v=>v+1);return true}catch(e){notify(e.shortMessage||e.message);setVersion(v=>v+1);return false}finally{setBusy(false)}}
+ return <Ctx.Provider value={{wallets:Object.values(wallets),conn,connect,disconnect,switchNet:()=>switchNet().catch(e=>notify(e.message)),notify,run,busy,version}}>{children}{toast&&<div id="toast" role="status">{toast.spin&&<i className="spin"/>}{toast.msg}</div>}</Ctx.Provider>}

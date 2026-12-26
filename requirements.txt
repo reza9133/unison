@@ -1,0 +1,4 @@
+genlayer-test==0.30.0
+genvm-linter==0.11.0
+
+cloudpickle>=3.0

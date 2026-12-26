@@ -1,0 +1,1 @@
+{"name":"unison-web","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","deploy":"vite build && npx wrangler pages deploy dist --project-name unison"},"devDependencies":{"@vitejs/plugin-react":"5.2.0","vite":"7.3.8"},"dependencies":{"genlayer-js":"2.2.1","react":"19.3.1","react-dom":"19.3.1","react-router-dom":"7.18.7"}}

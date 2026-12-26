@@ -1,0 +1,22 @@
+{
+  "name": "unison-intelligent-contract",
+  "version": "1.0.0",
+  "description": "Unison - a Schelling game in free text on GenLayer. Validators decide which answers mean the same thing.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "bash scripts/check.sh",
+    "test": "python3 -m pytest -q",
+    "keys": "node scripts/keys.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:fast": "node scripts/e2e.mjs --skip-slow",
+    "e2e:dry": "node scripts/e2e.mjs --dry",
+    "play": "node scripts/play.mjs"
+  },
+  "dependencies": {
+    "genlayer-js": "^2.1.0"
+  }
+}
